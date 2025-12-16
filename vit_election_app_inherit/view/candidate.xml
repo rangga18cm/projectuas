@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        
+        
+        <record id="partner_form" model="ir.ui.view">
+            <field name="name">partner_form</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="base.view_partner_form"/>
+            <field name="arch" type="xml">
+
+                <div name="button_box" position="inside">
+                    <button class="oe_stat_button o_res_partner_tip_opp" type="object" name="action_add_voter" 
+                        attrs="{'invisible':[('is_voter','=',False)]}"
+                        icon="fa-user">
+                        Validate
+                    </button>
+                    <button class="oe_stat_button o_res_partner_tip_opp" type="object" name="action_add_candidate" 
+                        attrs="{'invisible':[('is_candidate','=',False)]}"
+                        icon="fa-user">
+                        Validate
+                    </button>
+                </div>
+
+                <notebook position="inside">
+                    <page name="evoting_candidate" string="Candidate" attrs="{ 'invisible':[('is_candidate','=',False)] }">
+                        <group>
+                            <field name="is_candidate" />
+                            <field name="candidate_id" />
+                            <field name="vote_count" />
+                            <field name="voting_session_id" />
+                            <field name="rx_receipt" />
+                        </group>                  
+                        <field name="candidate_vote_record_ids" />
+                    </page>
+                    <page name="evoting_voter" string="Voter" attrs="{ 'invisible':[('is_voter','=',False)] }">
+                        <group>
+                            <field name="is_voter" />
+                            <field name="address" />
+                            <field name="rx_receipt" />
+                        </group>                       
+                        <field name="voter_vote_record_ids" />
+                    </page>
+                </notebook>
+            </field>
+        </record>
+    
+
+        <!-- action window -->
+        <record id="action_candidate" model="ir.actions.act_window">
+            <field name="name">Candidate</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">res.partner</field>
+            <field name="view_mode">kanban,tree,form,graph</field>
+            <field name="context">{"default_is_candidate":1}</field>
+            <field name="domain">[('is_candidate','=',True)]</field>
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">
+                Click to add a new Candidate
+                </p><p>
+                Click the Create button to add a new Candidate
+                </p>
+            </field>
+        </record>
+
+        <menuitem id="menu_candidate" name="Candidate" parent="vit_election_app.vit_election_app_config_menu" action="action_candidate" sequence="30"/>
+
+
+    </data>
+</odoo>

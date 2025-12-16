@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_vit_vote_record_form2" model="ir.ui.view">
+            <field name="name">vit_vote_record_form2</field>
+            <field name="model">vit.vote_record</field>
+            <field name="type">form</field>
+            <field name="inherit_id" ref="vit_election_app.view_vit_vote_record_form"/>
+            <field name="arch" type="xml">
+                <field name="rx_receipt" position="replace"/>
+
+                <field name="voter_id" position="attributes">
+                    <attribute name="domain">[('is_voter','=',True)]</attribute>
+                </field>
+                <field name="candidate_id" position="attributes">
+                    <attribute name="domain">[('is_candidate','=',True)]</attribute>
+                </field>
+
+                <notebook position="inside">
+                    <page name="evoting" string="Transaction">
+                        <group>
+                            <field name="rx_receipt" />
+                        </group>
+                    </page>
+                </notebook>
+            </field>
+        </record>
+
+
+        <!-- search -->
+        <record id="view_vit_vote_record_search" model="ir.ui.view">
+            <field name="name">vit_vote_record</field>
+            <field name="model">vit.vote_record</field>
+            <field name="inherit_id" ref="vit_election_app.view_vit_vote_record_search"/>
+            <field name="arch" type="xml">
+                <search string="Vote record">
+                    <filter string="Validated" name="filter_validated" domain="[('state','=','done')]" />
+                    <filter string="Pending" name="filter_pending" domain="[('state','=','open')]" />
+                    <filter string="Draft" name="filter_draft" domain="[('state','=','draft')]" />
+                </search>
+            </field>
+        </record>        
+    </data>
+</odoo>

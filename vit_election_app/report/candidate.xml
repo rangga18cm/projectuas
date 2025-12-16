@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- report qweb view -->
+        <report id="report_res_partner_menu" string="Vit - Candidate"
+         model="res.partner" report_type="qweb-pdf" 
+         file="res.partner"  name="vit_election_app.res_partner_report" />
+
+        <!-- document template -->
+        <template id="vit_election_app.res_partner_report_document" >
+            <t t-call="web.external_layout">
+                <t t-set="doc" t-value="doc.with_context({'lang': lang})"/>
+                <div class="page">
+                    <h2>
+                        Candidate: <span t-field="doc.name"/>
+                    </h2>
+                    <div class="row mt32 mb32">
+                        <div class="col-auto mw-100 mb-2">
+                            <strong>Is candidate</strong>
+                            <p class="m-0" t-field="doc.is_candidate" />
+                        </div>
+                        <div class="col-auto mw-100 mb-2">
+                            <strong>Vote count</strong>
+                            <p class="m-0" t-field="doc.vote_count" />
+                        </div>
+                        <div class="col-auto mw-100 mb-2">
+                            <strong>Candidate</strong>
+                            <p class="m-0" t-field="doc.candidate_id" />
+                        </div>
+                        <div class="col-auto mw-100 mb-2">
+                            <strong>Voting session</strong>
+                            <p class="m-0" t-field="doc.voting_session_id"/>
+                        </div>
+                    </div>
+                </div>
+                <div class="oe_structure"/>
+                <h2>Candidate vote record</h2>
+                <table class="table table-sm o_main_table" name="candidate_vote_record_ids_table">
+                    <thead>
+                        <tr>
+                            <td>Name</td>
+                            <td>State</td>
+                            <td>Rx receipt</td>
+                            <td>Voter</td>
+                            <td>Candidate</td>
+                            <td>Voting session</td>
+                        </tr>
+                    </thead>
+                    <tbody class="candidate_vote_record_ids_tbody">
+                        <tr t-foreach="doc.candidate_vote_record_ids" t-as="line">
+                            <td><span t-field="line.name" /></td>
+                            <td><span t-field="line.state" /></td>
+                            <td><span t-field="line.rx_receipt" /></td>
+                            <td><span t-field="line.voter_id" /></td>
+                            <td><span t-field="line.candidate_id" /></td>
+                            <td><span t-field="line.voting_session_id" /></td>
+                        </tr> <!-- foreach-->
+                    </tbody>
+                </table>
+                <div class="oe_structure"/>
+                <h2>Voting result</h2>
+                <table class="table table-sm o_main_table" name="voting_result_ids_table">
+                    <thead>
+                        <tr>
+                            <td>Name</td>
+                            <td>State</td>
+                            <td>Vote count</td>
+                            <td>Candidate</td>
+                            <td>Voting session</td>
+                        </tr>
+                    </thead>
+                    <tbody class="voting_result_ids_tbody">
+                        <tr t-foreach="doc.voting_result_ids" t-as="line">
+                            <td><span t-field="line.name" /></td>
+                            <td><span t-field="line.state" /></td>
+                            <td><span t-field="line.vote_count" /></td>
+                            <td><span t-field="line.candidate_id" /></td>
+                            <td><span t-field="line.voting_session_id" /></td>
+                        </tr> <!-- foreach-->
+                    </tbody>
+                </table>
+                <div class="oe_structure"/>
+            </t>
+        </template>
+
+        <!-- main template -->
+        <template id="vit_election_app.res_partner_report">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="doc">
+                    <t t-set="lang" t-value="doc.create_uid.lang"/>
+                    <t t-call="vit_election_app.res_partner_report_document" />
+                </t>
+            </t>
+        </template>
+
+    </data>
+</odoo>
